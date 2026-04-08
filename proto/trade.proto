@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package trade;
+
+service TradeService {
+  rpc PlaceTrade (TradeRequest) returns (TradeResponse) {}
+  rpc GetTradeResult (TradeResultRequest) returns (TradeResultResponse) {}
+}
+
+message TradeRequest {
+  string user_id = 1;
+  string asset = 2;
+  double volume = 3;
+  string trade_type = 4; // 'quick' or 'mt5'
+  string direction = 5;  // 'up' or 'down' (for quick trade)
+  int32 duration = 6;    // in seconds
+}
+
+message TradeResponse {
+  bool success = 1;
+  string ticket_id = 2;
+  string message = 3;
+}
+
+message TradeResultRequest {
+  string ticket_id = 1;
+}
+
+message TradeResultResponse {
+  string ticket_id = 1;
+  string status = 2; // 'win', 'loss', 'pending'
+  double payout = 3;
+}
